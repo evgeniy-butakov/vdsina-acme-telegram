@@ -1,0 +1,11 @@
+services:
+  acme-dns-telegram:
+    build: .
+    container_name: acme-dns-telegram
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/London
+    volumes:
+      - ./certs:/etc/letsencrypt
+    restart: unless-stopped

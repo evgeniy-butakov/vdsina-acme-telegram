@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+15 3 * * * source /app/env.sh && certbot renew --quiet --deploy-hook "/app/deploy_hook.sh"
+0 9 * * * source /app/env.sh && python /app/check_expiry.py
